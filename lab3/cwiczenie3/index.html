@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pobranie i wyświetlenie danych z API</title>
+    <script src="script.js" defer></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+
+        #controls {
+            padding: 10px;
+        }
+
+        #list {
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .list-element {
+            display: flex;
+            flex-direction: row;
+            border: 1px solid black;
+            border-radius: 20px;
+        }
+
+        .list-element div {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .list-element img {
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div id="controls">
+        <label for="filter">Wyszukiwarka:</label>
+        <input type="text" id="filter"/>
+        <label for="sort">Sortowanie:</label>
+        <select id="sort">
+            <option value="0">oryginalna kolejność</option>
+            <option value="1">rosnąco</option>
+            <option value="2">malejąco</option>
+        </select>
+    </div>
+    <div id="list">
+
+    </div>
+</body>
+</html>

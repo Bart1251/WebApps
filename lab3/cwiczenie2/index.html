@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generator haseł</title>
+    <script src="script.js" defer></script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100dvh;
+            margin: 0;
+            padding: 0;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            width: 300px;
+
+        }
+
+        .vertical {
+            display: flex;
+            flex-direction: column;
+        }
+    </style>
+</head>
+<body>
+    <form>
+        <div class="vertical">
+            <label for="min-len">Minimalna długość</label>
+            <input type="number" id="min-len" min="1">
+        </div>
+        <div class="vertical">
+            <label for="max-len">Maksymalna długość</label>
+            <input type="number" id="max-len" min="1">
+        </div>
+        <div>
+            <input type="checkbox" id="capital"/>
+            <label for="capital">Duże litery</label>
+        </div>
+        <div>
+            <input type="checkbox" id="special"/>
+            <label for="special">Znaki specjalne</label>
+        </div>
+        <button type="submit">Generuj hasło</button>
+    </form>
+</body>
+</html>
