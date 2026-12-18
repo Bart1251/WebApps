@@ -1,0 +1,86 @@
+###
+# @name register
+POST http://localhost:3002/api/register HTTP/1.1
+Content-Type: application/json
+
+{
+    "email": "email@bop.pl",
+    "password": "superpassword123"
+}
+
+###
+# @name login
+POST http://localhost:3002/api/login HTTP/1.1
+Content-Type: application/json
+
+{
+    "email": "email@bop.pl",
+    "password": "superpassword123"
+}
+
+###
+# @name create_book
+POST http://localhost:3001/api/books HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+    "title": "książka 1",
+    "author": "autor 1",
+    "year": "2000"
+}
+
+###
+# @name get_all_books
+GET http://localhost:3001/api/books HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}
+
+###
+# @name get_book
+GET http://localhost:3001/api/books/{{create_book.response.body.id}} HTTP/1.1
+
+###
+# @name delete_book
+DELETE http://localhost:3001/api/books/{{create_book.response.body.id}} HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}
+
+###
+# @name create_order
+POST http://localhost:3003/api/orders HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}
+content-type: application/json
+
+{
+    "bookId": {{create_book.response.body.id}},
+    "quantity": "5"
+}
+
+###
+# @name get_orders
+GET http://localhost:3003/api/orders HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}
+
+###
+# @name update_order_qunatity
+PATCH http://localhost:3003/api/orders/{{create_order.response.body.id}} HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+    "quantity": "20"
+}
+
+###
+# @name update_order_book
+PATCH http://localhost:3003/api/orders/{{create_order.response.body.id}} HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}
+Content-Type: application/json
+
+{
+    "bookId": {{create_book.response.body.id}}
+}
+
+###
+# @name delete_order
+DELETE http://localhost:3003/api/orders/{{create_order.response.body.id}} HTTP/1.1
+Authorization: Bearer {{login.response.body.token}}

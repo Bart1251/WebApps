@@ -1,0 +1,36 @@
+{
+    "name": "lab4",
+    "version": "1.0.0",
+    "description": "",
+    "scripts": {
+        "dev:users": "npm run dev -w users",
+        "dev:books": "npm run dev -w books",
+        "dev:orders": "npm run dev -w orders",
+        "dev:shared": "npm run dev -w shared",
+        "build:shared": "npm run build -w shared",
+        "build": "npm run build:shared && npm run build --workspaces --if-present",
+        "dev": "npm run build:shared && concurrently -c blue,green,magenta npm:dev:*",
+        "start": "concurrently -c blue,green,magenta npm:start:*",
+        "start:users": "npm run start -w users",
+        "start:books": "npm run start -w books",
+        "start:orders": "npm run start -w orders"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "workspaces": [
+        "books",
+        "users",
+        "orders",
+        "shared"
+    ],
+    "devDependencies": {
+        "@types/express": "^5.0.6",
+        "@types/jsonwebtoken": "^9.0.10",
+        "@types/node": "^26.6.12",
+        "concurrently": "^10.1.0",
+        "tsx": "^4.23.16",
+        "typescript": "^7.1.2"
+    }
+}
